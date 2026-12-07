@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Fashionably Late Valentine</title>
+  <title>Ryn, Would You Be My Valentine?</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,38 +11,78 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       min-height: 100dvh;
+      width: 100%;
+    }
+
+    body {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #fff0f5;
-      color: #2b1922;
+      background: linear-gradient(160deg, #fdf8f5 0%, #f7e8ec 55%, #edf3ee 100%);
+      color: #261d22;
       padding: 16px;
-      overflow-x: hidden;
+      position: relative;
+      transition: background 1.2s ease;
+    }
+
+    .petals-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 22px;
+      border-radius: 80% 0 80% 0;
+      background: rgba(249, 214, 224, 0.78);
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    .petal.white {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 178, 193, 0.45);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.9; }
+      100% { transform: translateY(105dvh) rotate(260deg); opacity: 0; }
     }
 
     .card {
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 22px 18px 26px;
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(183, 110, 134, 0.22);
+      border-radius: 24px;
+      padding: 24px 20px 32px;
       max-width: 420px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(190, 24, 93, 0.12);
+      box-shadow: 0 14px 34px rgba(92, 58, 72, 0.12);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     .photo-box {
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: 16px;
-      background: #ffe4ec;
+      background: #fdf2f5;
       display: grid;
       place-items: center;
       overflow: hidden;
-      margin-bottom: 12px;
-      border: 2px dashed #f472b6;
+      margin-bottom: 10px;
+      border: 2px dashed #e29eb3;
       padding: 12px;
     }
 
@@ -57,22 +97,21 @@
     .upload-label {
       display: inline-block;
       margin-bottom: 14px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: #be185d;
+      color: #9d3c5c;
       cursor: pointer;
       text-decoration: underline;
       padding: 4px 8px;
     }
 
-    input[type="file"] {
-      display: none;
-    }
+    input[type="file"] { display: none; }
 
-    h2 {
-      margin: 6px 0 8px;
-      font-size: clamp(1.35rem, 5vw, 1.65rem);
+    h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(1.35rem, 5.2vw, 1.7rem);
       line-height: 1.25;
+      color: #3a1f2b;
     }
 
     p {
@@ -80,70 +119,136 @@
       max-width: 34ch;
       font-size: clamp(0.95rem, 4vw, 1.05rem);
       line-height: 1.5;
-      color: #4a2c3a;
+      color: #553b47;
     }
 
     .buttons {
+      position: relative;
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      margin-top: 22px;
-      min-height: 72px;
+      gap: 16px;
+      margin-top: 24px;
+      min-height: 88px;
     }
 
     button {
+      position: relative;
+      z-index: 20;
       border: none;
       border-radius: 999px;
       padding: 13px 26px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      pointer-events: auto;
       touch-action: manipulation;
       transform-origin: center;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     #yesBtn {
-      background: #e11d48;
+      background: #c94a72;
       color: #ffffff;
-      z-index: 2;
+      box-shadow: 0 6px 16px rgba(201, 74, 114, 0.28);
     }
 
     #noBtn {
-      background: #fce7f3;
-      color: #9d174d;
-      z-index: 1;
+      background: #f4e6eb;
+      color: #7c354c;
     }
 
     #statusNote {
       margin-top: 14px;
       font-size: 0.9rem;
       min-height: 1.2em;
-      color: #be185d;
+      color: #9d3c5c;
       font-weight: 600;
     }
 
-    #celebration {
+    #celebrationScreen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 30;
       display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 16px 26px;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    #voxelStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .caption-box {
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-bottom: clamp(4px, 2dvh, 18px);
+    }
+
+    .caption-box h2 {
+      margin: 0 0 6px;
+      color: #ffa4b2;
+      font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+    }
+
+    .caption-box p {
+      color: #ffc2cd;
+      font-size: clamp(0.84rem, 3.9vw, 1rem);
+      max-width: 42ch;
+    }
+
+    .caption-box .highlight {
+      color: #ff477e;
+      font-weight: 700;
+    }
+
+    .caption-box .sub {
+      color: #9c8f96;
+      font-size: 0.76rem;
+      margin-top: 6px;
     }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
+  <div class="petals-bg" id="petalsBg" aria-hidden="true"></div>
+
   <div class="card" id="askCard">
     <div class="photo-box">
-      <span id="placeholderText">Add your photo below</span>
-      <img id="previewImg" alt="Valentine photo" />
+      <span id="placeholderText">Add a photo below</span>
+      <img id="previewImg" alt="Valentine photo for Ryn" />
     </div>
 
     <label class="upload-label" for="photoInput">Choose a picture</label>
     <input type="file" id="photoInput" accept="image/*" />
 
-    <h2>Fashionably Late Valentine?</h2>
-    <p>Valentine's already passed, so consider this a belated official ask. Be my Valentine?</p>
+    <h1>Ryn, would you be my Valentine?</h1>
+    <p>Fashionably late, still meant it—what do you say?</p>
 
-    <div class="buttons">
+    <div class="buttons" id="buttonsRow">
       <button id="yesBtn" type="button">Yes</button>
       <button id="noBtn" type="button">No</button>
     </div>
@@ -151,12 +256,22 @@
     <div id="statusNote" aria-live="polite"></div>
   </div>
 
-  <div class="card" id="celebration">
-    <h2>Officially Approved!</h2>
-    <p>Better late than never. Let's make up for the missed date soon.</p>
+  <div id="celebrationScreen">
+    <div id="voxelStage"></div>
+    <div class="caption-box">
+      <h2>Ryn, officially my Valentine!</h2>
+      <p>
+        If I had a <span class="highlight">single flower</span> for every time I think about you,
+        I could walk forever in my garden.
+      </p>
+      <div class="sub">this is what happens when I hyperfixate/get bored lmao</div>
+    </div>
   </div>
 
-  <script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const petalsBg = document.getElementById('petalsBg');
     const photoInput = document.getElementById('photoInput');
     const previewImg = document.getElementById('previewImg');
     const placeholderText = document.getElementById('placeholderText');
@@ -164,17 +279,28 @@
     const yesBtn = document.getElementById('yesBtn');
     const statusNote = document.getElementById('statusNote');
     const askCard = document.getElementById('askCard');
-    const celebration = document.getElementById('celebration');
+    const celebrationScreen = document.getElementById('celebrationScreen');
+    const stage = document.getElementById('voxelStage');
+
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement('span');
+      petal.className = `petal${i % 2 === 0 ? ' white' : ''}`;
+      petal.style.left = `${(i * 7.3) % 100}%`;
+      petal.style.animationDuration = `${6 + (i % 5) * 1.4}s`;
+      petal.style.animationDelay = `${(i % 6) * 0.9}s`;
+      petalsBg.appendChild(petal);
+    }
 
     let yesScale = 1;
     let noScale = 1;
     let noClicks = 0;
+    let accepted = false;
 
     const noMessages = [
-      "Oops, that made 'Yes' bigger.",
-      "Still late, still asking—try the big red button.",
-      "'No' is shrinking fast...",
-      "Almost gone! Just hit Yes."
+      "Yes just got bigger.",
+      "Try tapping Yes instead, Ryn.",
+      "No is getting smaller...",
+      "Almost tiny! Just hit Yes."
     ];
 
     photoInput.addEventListener('change', (e) => {
@@ -185,9 +311,10 @@
       placeholderText.style.display = 'none';
     });
 
-    noBtn.addEventListener('click', () => {
+    noBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       noClicks++;
-      yesScale = Math.min(yesScale + 0.22, 2.4);
+      yesScale = Math.min(yesScale + 0.2, 2.1);
       noScale = Math.max(noScale - 0.16, 0.25);
 
       yesBtn.style.transform = `scale(${yesScale})`;
@@ -199,10 +326,121 @@
       }
     });
 
-    yesBtn.addEventListener('click', () => {
-      askCard.style.display = 'none';
-      celebration.style.display = 'block';
-    });
-  </script>
-</body>
-</html>
+    let scene, camera, renderer, bouquetGroup;
+    let threeInitialized = false;
+    const VOXEL = 0.08;
+
+    function snap(v) {
+      return Math.round(v / VOXEL) * VOXEL;
+    }
+
+    function buildVoxelBouquet() {
+      const voxels = new Map();
+
+      function putVoxel(x, y, z, hex) {
+        const sx = snap(x);
+        const sy = snap(y);
+        const sz = snap(z);
+        const key = `${sx.toFixed(3)},${sy.toFixed(3)},${sz.toFixed(3)}`;
+        voxels.set(key, { x: sx, y: sy, z: sz, color: new THREE.Color(hex) });
+      }
+
+      // 1. Solid green foliage & flower core inside the dome so there are never dark gaps
+      for (let y = -0.5; y <= 1.55; y += VOXEL) {
+        const normY = (y + 0.5) / 2.05;
+        const domeR = Math.sqrt(Math.max(0, 1 - Math.pow(normY * 1.45 - 0.52, 2))) * 1.75;
+        for (let dx = -domeR; dx <= domeR; dx += VOXEL) {
+          for (let dz = -domeR; dz <= domeR; dz += VOXEL) {
+            const dist = Math.hypot(dx, dz);
+            if (dist <= domeR) {
+              const isLeafTone = (Math.round(dx / VOXEL) + Math.round(dz / VOXEL) + Math.round(y / VOXEL)) % 3 === 0;
+              putVoxel(dx, y, dz, isLeafTone ? '#3b8c4a' : '#256630');
+            }
+          }
+        }
+      }
+
+      // 2. Bundled green stems below the bouquet
+      for (let y = -4.95; y <= -0.35; y += VOXEL) {
+        const t = (y + 4.95) / 4.6;
+        const bundleR = 0.26 + t * 0.24;
+        for (let dx = -bundleR; dx <= bundleR; dx += VOXEL) {
+          for (let dz = -bundleR; dz <= bundleR; dz += VOXEL) {
+            if (Math.hypot(dx, dz) <= bundleR) {
+              const col = (Math.round(dx / VOXEL) + Math.round(dz / VOXEL)) % 2 === 0
+                ? '#4ca358'
+                : '#2d7539';
+              putVoxel(dx, y, dz, col);
+            }
+          }
+        }
+      }
+
+      // 3. Overlapping green lily leaves around the perimeter of the dome
+      for (let i = 0; i < 24; i++) {
+        const yaw = (i / 24) * Math.PI * 2;
+        const tier = i % 3;
+        const baseY = -0.15 + tier * 0.36;
+        const leafLen = 1.65 - tier * 0.15;
+        const pitch = 0.38 + tier * 0.22;
+
+        for (let d = 0.15; d <= leafLen; d += VOXEL) {
+          const u = d / leafLen;
+          const halfW = Math.sin(u * Math.PI) * 0.42;
+          const archY = baseY + Math.sin(u * Math.PI * 0.72) * 0.65 - u * 0.18;
+          const rOut = Math.cos(pitch) * d;
+
+          for (let w = -halfW; w <= halfW; w += VOXEL) {
+            const lx = Math.cos(yaw) * rOut - Math.sin(yaw) * w;
+            const lz = Math.sin(yaw) * rOut + Math.cos(yaw) * w;
+            putVoxel(lx, archY, lz, Math.abs(w) < VOXEL * 1.2 ? '#58b565' : '#327d3f');
+          }
+        }
+      }
+
+      // 4. Pleated pastel-pink paper cone wrapper
+      for (let y = -4.05; y <= -0.25; y += VOXEL) {
+        const t = (y + 4.05) / 3.8;
+        const baseR = 0.34 + Math.pow(t, 0.92) * 2.28;
+        const circSteps = Math.max(56, Math.floor((baseR * 2 * Math.PI) / (VOXEL * 0.72)));
+
+        for (let i = 0; i < circSteps; i++) {
+          const a = (i / circSteps) * Math.PI * 2;
+          const backLift = Math.max(0, -Math.sin(a)) * 0.35;
+          if (y > -0.5 + backLift) continue;
+
+          const pleat = Math.sin(a * 16 + t * 5) * 0.05;
+          const r = baseR + pleat;
+
+          for (const inward of [0, VOXEL * 0.8]) {
+            const ir = Math.max(0.1, r - inward);
+            const checker = (i + Math.round(y / VOXEL)) % 2 === 0;
+            const paperCol = t > 0.94
+              ? '#ffe4ed'
+              : (checker ? '#f5bfd1' : '#e3a3b9');
+            putVoxel(Math.cos(a) * ir, y, Math.sin(a) * ir, paperCol);
+          }
+        }
+      }
+
+      // 5. Deep rose ribbon band & bow around the neck
+      for (let y = -3.88; y <= -3.38; y += VOXEL) {
+        const t = (y + 4.05) / 3.8;
+        const r = 0.34 + Math.pow(t, 0.92) * 2.28 + 0.06;
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          putVoxel(Math.cos(a) * r, y, Math.sin(a) * r, '#df3f73');
+        }
+      }
+
+      for (let dx = -0.18; dx <= 0.18; dx += VOXEL) {
+        for (let dy = -3.76; dy <= -3.48; dy += VOXEL) {
+          putVoxel(dx, dy, 0.62, '#f25c8c');
+        }
+      }
+      for (const side of [-1, 1]) {
+        for (let u = 0; u <= 1; u += 0.05) {
+          const loopX = side * (0.18 + Math.sin(u * Math.PI) * 0.62);
+          const loopY = -3.62 + Math.sin(u * Math.PI * 2) * 0.22;
+          const loopZ = 0.60 + Math.sin(u * Math.PI) * 0.18;
+          putVoxel(loopX, loopY
